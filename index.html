@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio | Product Builder & Full-Stack Developer</title>
+    <meta name="description" content="Portafolio profesional de desarrollo web y automatización con IA.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #818cf8;
+            --accent-glow: rgba(129, 140, 248, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 850px;
+            width: 100%;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .profile-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #ffffff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-subtitle {
+            font-size: 1.2rem;
+            color: var(--accent);
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Section Title */
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--accent);
+            padding-left: 0.8rem;
+            font-weight: 600;
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        /* About Me */
+        .about-text {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .skill-tag {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            border-color: var(--accent);
+            background: var(--accent-glow);
+            transform: translateY(-2px);
+        }
+
+        .projects-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 600px) {
+            .projects-list {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 1.5rem;
+            }
+            .profile-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(129, 140, 248, 0.3);
+            box-shadow: 0 10px 20px -10px var(--accent-glow);
+        }
+
+        .project-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 1.2rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .project-tag {
+            font-size: 0.75rem;
+            background: rgba(129, 140, 248, 0.1);
+            color: var(--accent);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+        }
+
+        /* Footer / Links */
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .contact-btn {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            padding: 0.8rem 1.8rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .contact-btn:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #0f172a;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -10px var(--accent);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1 class="profile-title">Matias</h1>
+            <p class="profile-subtitle">Product Builder & Full-Stack Developer</p>
+        </header>
+
+        <section>
+            <h2>Sobre mí</h2>
+            <p class="about-text">
+                Me enfoco en el desarrollo ágil de software y en la automatización de procesos empresariales. 
+                Mi objetivo es conectar tecnologías modernas como React, Python y herramientas de Inteligencia Artificial 
+                para crear MVPs funcionales y soluciones eficientes en tiempo récord, priorizando siempre el valor del negocio y la experiencia de usuario.
+            </p>
+        </section>
+
+        <section>
+            <h2>Skills Técnicos</h2>
+            <div class="skills-grid">
+                <div class="skill-tag">Python (Django / FastAPI)</div>
+                <div class="skill-tag">React.js / Next.js</div>
+                <div class="skill-tag">TypeScript / JavaScript</div>
+                <div class="skill-tag">Bases de Datos (PostgreSQL / SQL)</div>
+                <div class="skill-tag">Integración de APIs y Webhooks</div>
+                <div class="skill-tag">Automatización & AI Prompting</div>
+                <div class="skill-tag">Git & Control de Versiones</div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Proyectos Destacados</h2>
+            <div class="projects-list">
+                <div class="project-card">
+                    <div>
+                        <h3 class="project-name">App Finanzas (Itaú Monitor)</h3>
+                        <p class="project-desc">Sistema automatizado de finanzas personales. Realiza ingesta en vivo de movimientos bancarios mediante Fintoc API, aplica categorización inteligente con un motor NLP híbrido (Python) y expone telemetría y presupuestos en un panel interactivo de Streamlit.</p>
+                    </div>
+                    <div class="project-tags">
+                        <span class="project-tag">Python (ETL)</span>
+                        <span class="project-tag">Fintoc API</span>
+                        <span class="project-tag">SQLite</span>
+                        <span class="project-tag">Streamlit</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div>
+                        <h3 class="project-name">Polla Mundial 2026</h3>
+                        <p class="project-desc">Plataforma en tiempo real para predicciones deportivas y tablas de posiciones del mundial de fútbol. Alojada en Netlify, utiliza Google Firebase Firestore como base de datos reactiva en la nube, sincronizando los puntajes y autoguardado de todos los usuarios en vivo.</p>
+                    </div>
+                    <div class="project-tags">
+                        <span class="project-tag">JavaScript Vanilla</span>
+                        <span class="project-tag">Firebase Firestore</span>
+                        <span class="project-tag">Netlify</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div>
+                        <h3 class="project-name">Fitso Plastics</h3>
+                        <p class="project-desc">Single Page Application (SPA) para catálogo e insumos plásticos industriales. Diseñada mobile-first, incluye vistas dinámicas segmentadas por rubro (Hogar, Monofilamento, Industrial), un componente chatbot de asistencia interactivo y formularios de captura de leads.</p>
+                    </div>
+                    <div class="project-tags">
+                        <span class="project-tag">React.js</span>
+                        <span class="project-tag">TypeScript</span>
+                        <span class="project-tag">Tailwind CSS</span>
+                        <span class="project-tag">Vite</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="contact-links">
+                <a href="https://github.com" class="contact-btn" target="_blank">Ver GitHub</a>
+                <a href="https://linkedin.com" class="contact-btn" target="_blank">LinkedIn</a>
+            </div>
+        </footer>
+    </div>
+
+</body>
+</html>
